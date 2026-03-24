@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minute by Minute Logistics | #1 Auto Transport Company USA</title>
+<meta name="description" content="Minute by Minute Logistics is America's trusted auto transport company. Get an instant quote for nationwide car shipping — enclosed, open, door-to-door, and expedited options available.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #F5A623;
+    --gold-dark: #d4891a;
+    --navy: #0d1b2e;
+    --navy-light: #152540;
+    --navy-mid: #1e3a5f;
+    --white: #ffffff;
+    --off-white: #f7f8fc;
+    --text-muted: #8a9ab5;
+    --border: #e0e6f0;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Lato', sans-serif; color: var(--navy); background: var(--white); }
+
+  /* NAV */
+  nav {
+    background: var(--navy);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.4);
+  }
+  .nav-logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900; font-size: 1.5rem; color: var(--white);
+    text-decoration: none; letter-spacing: 1px;
+    padding: 18px 0;
+    line-height: 1.1;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 28px; align-items: center; }
+  .nav-links a {
+    color: #b8c8de; text-decoration: none; font-size: 0.82rem;
+    font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--gold); color: var(--navy) !important;
+    padding: 10px 22px; border-radius: 4px;
+    font-weight: 900 !important; letter-spacing: 1px;
+    transition: background .2s, transform .15s !important;
+  }
+  .nav-cta:hover { background: var(--gold-dark) !important; transform: translateY(-1px); }
+  .nav-phone { color: var(--gold) !important; font-size: 0.9rem !important; }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 60%, #1a3a6b 100%);
+    min-height: 90vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center; gap: 0;
+    padding: 80px 5%;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-text { position: relative; z-index: 2; }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(245,166,35,0.15); border: 1px solid rgba(245,166,35,0.4);
+    color: var(--gold); font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    padding: 6px 16px; border-radius: 20px; margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    font-weight: 900; color: var(--white); line-height: 1.05;
+    text-transform: uppercase; letter-spacing: 1px;
+    margin-bottom: 20px;
+  }
+  .hero h1 span { color: var(--gold); }
+  .hero p {
+    color: #b8c8de; font-size: 1.1rem; line-height: 1.7;
+    max-width: 520px; margin-bottom: 36px;
+  }
+  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--gold); color: var(--navy);
+    font-weight: 900; font-size: 0.9rem; letter-spacing: 1.5px;
+    text-transform: uppercase; text-decoration: none;
+    padding: 16px 32px; border-radius: 4px;
+    transition: background .2s, transform .15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold-dark); transform: translateY(-2px); }
+  .btn-secondary {
+    background: transparent; color: var(--white);
+    border: 2px solid rgba(255,255,255,0.3);
+    font-weight: 700; font-size: 0.9rem; letter-spacing: 1.5px;
+    text-transform: uppercase; text-decoration: none;
+    padding: 14px 28px; border-radius: 4px;
+    transition: border-color .2s, color .2s;
+    display: inline-block;
+  }
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+  .hero-trust {
+    display: flex; gap: 28px; margin-top: 40px; flex-wrap: wrap;
+  }
+  .trust-item { display: flex; align-items: center; gap: 8px; color: #b8c8de; font-size: 0.82rem; }
+  .trust-item .icon { color: var(--gold); font-size: 1.1rem; }
+
+  /* QUOTE CARD */
+  .quote-card {
+    background: var(--white); border-radius: 16px;
+    padding: 36px 32px;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.5);
+    position: relative; z-index: 2;
+  }
+  .quote-card h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.8rem; font-weight: 900; color: var(--navy);
+    text-transform: uppercase; margin-bottom: 4px;
+  }
+  .quote-card .subtitle {
+    color: #e74c3c; font-size: 0.8rem; font-weight: 700; margin-bottom: 24px;
+    letter-spacing: 0.5px;
+  }
+  .form-group { margin-bottom: 14px; }
+  .form-group input, .form-group select, .form-group input[type="date"] {
+    width: 100%; padding: 14px 16px;
+    border: 1.5px solid var(--border); border-radius: 6px;
+    font-size: 0.95rem; color: var(--navy);
+    font-family: 'Lato', sans-serif;
+    transition: border-color .2s;
+    background: var(--off-white);
+  }
+  .form-group input:focus, .form-group select:focus { outline: none; border-color: var(--gold); }
+  .form-group input::placeholder { color: var(--text-muted); }
+  .transport-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
+  .transport-btn {
+    padding: 13px; border: 1.5px solid var(--border);
+    background: var(--off-white); border-radius: 6px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem; font-weight: 700; letter-spacing: 1.5px;
+    cursor: pointer; text-transform: uppercase;
+    transition: all .2s; color: var(--text-muted);
+  }
+  .transport-btn.active, .transport-btn:hover {
+    border-color: var(--gold); background: rgba(245,166,35,0.08);
+    color: var(--navy);
+  }
+  .btn-quote {
+    width: 100%; padding: 16px;
+    background: var(--gold); color: var(--navy);
+    border: none; border-radius: 6px; cursor: pointer;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.15rem; font-weight: 900; letter-spacing: 2px;
+    text-transform: uppercase; transition: background .2s, transform .15s;
+    text-decoration: none; display: block; text-align: center;
+  }
+  .btn-quote:hover { background: var(--gold-dark); transform: translateY(-1px); }
+
+  /* STATS BAR */
+  .stats-bar {
+    background: var(--gold);
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    text-align: center; padding: 28px 5%;
+  }
+  .stat-item { border-right: 1px solid rgba(0,0,0,0.1); padding: 10px; }
+  .stat-item:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 2.4rem; font-weight: 900; color: var(--navy);
+    line-height: 1;
+  }
+  .stat-label { font-size: 0.78rem; font-weight: 700; color: rgba(13,27,46,0.7); text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; }
+
+  /* SECTION DEFAULTS */
+  section { padding: 80px 5%; }
+  .section-tag {
+    display: inline-block; color: var(--gold);
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 3px;
+    text-transform: uppercase; margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 900;
+    text-transform: uppercase; line-height: 1.1; color: var(--navy);
+  }
+  .section-title.white { color: var(--white); }
+  .section-sub { color: #6b7c99; font-size: 1rem; line-height: 1.7; max-width: 560px; margin-top: 12px; }
+
+  /* HOW IT WORKS */
+  .how-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 52px; }
+  .how-card {
+    text-align: center; padding: 40px 28px;
+    border: 1.5px solid var(--border); border-radius: 12px;
+    position: relative; transition: box-shadow .3s, transform .3s;
+    background: var(--white);
+  }
+  .how-card:hover { box-shadow: 0 16px 48px rgba(245,166,35,0.12); transform: translateY(-4px); }
+  .how-num {
+    width: 52px; height: 52px;
+    background: var(--gold); color: var(--navy);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.5rem; font-weight: 900;
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 20px;
+  }
+  .how-card h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.3rem; font-weight: 900; text-transform: uppercase;
+    color: var(--navy); margin-bottom: 10px;
+  }
+  .how-card p { color: #6b7c99; font-size: 0.9rem; line-height: 1.6; }
+
+  /* SERVICES */
+  .services-section { background: var(--off-white); }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 52px; }
+  .service-card {
+    background: var(--white); border-radius: 10px;
+    padding: 32px 28px; border-left: 4px solid transparent;
+    transition: border-color .2s, box-shadow .2s, transform .2s;
+    text-decoration: none; color: inherit;
+    display: block;
+  }
+  .service-card:hover { border-left-color: var(--gold); box-shadow: 0 8px 32px rgba(0,0,0,0.08); transform: translateY(-3px); }
+  .service-icon { font-size: 2rem; margin-bottom: 16px; }
+  .service-card h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.25rem; font-weight: 900; text-transform: uppercase;
+    color: var(--navy); margin-bottom: 10px;
+  }
+  .service-card p { color: #6b7c99; font-size: 0.88rem; line-height: 1.6; }
+  .service-link { color: var(--gold); font-size: 0.82rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-top: 14px; display: block; }
+
+  /* WHY CHOOSE US */
+  .why-section { background: var(--navy); }
+  .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .why-features { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 40px; }
+  .why-item {
+    background: rgba(255,255,255,0.04); border-radius: 10px;
+    padding: 24px 20px; border: 1px solid rgba(255,255,255,0.07);
+  }
+  .why-item-icon { color: var(--gold); font-size: 1.5rem; margin-bottom: 12px; }
+  .why-item h5 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.1rem; font-weight: 900; text-transform: uppercase;
+    color: var(--white); margin-bottom: 8px;
+  }
+  .why-item p { color: #8a9ab5; font-size: 0.85rem; line-height: 1.5; }
+  .why-image-side { position: relative; }
+  .why-big-card {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(245,166,35,0.2);
+    border-radius: 16px; padding: 40px 36px;
+  }
+  .why-big-card .rating {
+    display: flex; align-items: center; gap: 8px; margin-bottom: 20px;
+  }
+  .stars { color: var(--gold); font-size: 1.2rem; letter-spacing: 2px; }
+  .rating-num { font-family: 'Barlow Condensed', sans-serif; font-size: 2.5rem; font-weight: 900; color: var(--white); }
+  .rating-label { color: #8a9ab5; font-size: 0.82rem; }
+  .why-big-card blockquote {
+    color: #b8c8de; font-size: 0.95rem; line-height: 1.7;
+    font-style: italic; border-left: 3px solid var(--gold); padding-left: 16px;
+    margin-bottom: 20px;
+  }
+  .reviewer { color: var(--gold); font-weight: 700; font-size: 0.9rem; }
+
+  /* REVIEWS */
+  .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 52px; }
+  .review-card {
+    background: var(--off-white); border-radius: 10px;
+    padding: 28px 24px; border-top: 3px solid var(--gold);
+  }
+  .review-stars { color: var(--gold); font-size: 0.9rem; letter-spacing: 3px; margin-bottom: 12px; }
+  .review-card p { color: #4a5568; font-size: 0.88rem; line-height: 1.65; font-style: italic; margin-bottom: 16px; }
+  .reviewer-name { font-weight: 700; color: var(--navy); font-size: 0.88rem; }
+  .reviewer-tag { color: var(--text-muted); font-size: 0.78rem; }
+
+  /* CTA BANNER */
+  .cta-banner {
+    background: var(--gold);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 52px 7%; gap: 32px; flex-wrap: wrap;
+  }
+  .cta-banner h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(1.8rem, 3vw, 2.8rem); font-weight: 900;
+    text-transform: uppercase; color: var(--navy); line-height: 1.1;
+  }
+  .cta-banner p { color: rgba(13,27,46,0.7); font-size: 0.95rem; margin-top: 8px; }
+  .btn-dark {
+    background: var(--navy); color: var(--white);
+    padding: 18px 36px; border-radius: 6px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.1rem; font-weight: 900; letter-spacing: 2px;
+    text-transform: uppercase; text-decoration: none;
+    white-space: nowrap; transition: background .2s;
+  }
+  .btn-dark:hover { background: var(--navy-light); }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy); padding: 60px 5% 32px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+  .footer-brand h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.6rem; font-weight: 900; color: var(--white); margin-bottom: 14px;
+  }
+  .footer-brand h3 span { color: var(--gold); }
+  .footer-brand p { color: #8a9ab5; font-size: 0.88rem; line-height: 1.65; }
+  .footer-brand .contact-info { margin-top: 20px; }
+  .footer-brand .contact-info a { color: var(--gold); font-weight: 700; text-decoration: none; display: block; margin-bottom: 6px; }
+  .footer-col h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem; font-weight: 900; text-transform: uppercase;
+    letter-spacing: 1.5px; color: var(--white); margin-bottom: 18px;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 10px; }
+  .footer-col ul li a { color: #8a9ab5; text-decoration: none; font-size: 0.88rem; transition: color .2s; }
+  .footer-col ul li a:hover { color: var(--gold); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.07);
+    padding-top: 24px; text-align: center;
+    color: #4a5a72; font-size: 0.82rem;
+  }
+  .footer-bottom span { color: var(--gold); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; padding: 60px 5%; }
+    .quote-card { max-width: 480px; }
+    .stats-bar { grid-template-columns: repeat(2, 1fr); }
+    .how-grid, .services-grid, .reviews-grid { grid-template-columns: 1fr 1fr; }
+    .why-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+  }
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    .how-grid, .services-grid, .reviews-grid, .why-features { grid-template-columns: 1fr; }
+    .stats-bar { grid-template-columns: repeat(2,1fr); }
+    .footer-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Minute<span>By</span>Minute<br><small style="font-size:0.6rem;letter-spacing:3px;color:#8a9ab5;">LOGISTICS</small></a>
+  <div class="nav-links">
+    <a href="https://minutebyminutelogistics.com/how-it-work" target="_blank">How It Works</a>
+    <a href="https://minutebyminutelogistics.com/why-choose-us" target="_blank">Why Us</a>
+    <a href="https://minutebyminutelogistics.com/services" target="_blank">Services</a>
+    <a href="tel:2052067247" class="nav-phone">☎ (205) 206-7247</a>
+    <a href="https://minutebyminutelogistics.com/stepone" target="_blank" class="nav-cta">Free Quote</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-badge">🇺🇸 Nationwide Auto Transport</div>
+    <h1>Transport Your<br>Vehicle <span>Safely</span><br>Across the USA</h1>
+    <p>Minute by Minute Logistics delivers your car, truck, or SUV anywhere in the country — with real-time tracking, full insurance coverage, and zero surprises. Trusted by 8,000+ Americans.</p>
+    <div class="hero-btns">
+      <a href="https://minutebyminutelogistics.com/stepone" target="_blank" class="btn-primary">Get My Free Quote →</a>
+      <a href="tel:2052067247" class="btn-secondary">☎ Call Now</a>
+    </div>
+    <div class="hero-trust">
+      <div class="trust-item"><span class="icon">✓</span> No Hidden Fees</div>
+      <div class="trust-item"><span class="icon">✓</span> Fully Insured</div>
+      <div class="trust-item"><span class="icon">✓</span> All 50 States</div>
+      <div class="trust-item"><span class="icon">✓</span> Real-Time Tracking</div>
+    </div>
+  </div>
+
+  <!-- QUOTE WIDGET -->
+  <div style="padding-left:40px;">
+    <div class="quote-card">
+      <h3>3 Step Instant Quote</h3>
+      <p class="subtitle">*Must enter zipcode to get an instant quote*</p>
+      <div class="form-group">
+        <input type="text" id="origin" placeholder="Origin Zipcode" maxlength="5">
+      </div>
+      <div class="form-group">
+        <input type="text" id="dest" placeholder="Destination Zipcode" maxlength="5">
+      </div>
+      <div class="form-group">
+        <input type="date" id="shipDate">
+      </div>
+      <div class="transport-btns">
+        <button class="transport-btn active" onclick="setType(this,'enclosed')">ENCLOSED</button>
+        <button class="transport-btn" onclick="setType(this,'open')">OPEN</button>
+      </div>
+      <a href="https://minutebyminutelogistics.com/stepone" target="_blank" class="btn-quote">GET MY INSTANT QUOTE</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item"><div class="stat-num">4+</div><div class="stat-label">Years of Experience</div></div>
+  <div class="stat-item"><div class="stat-num">8,000+</div><div class="stat-label">Cars Shipped</div></div>
+  <div class="stat-item"><div class="stat-num">50</div><div class="stat-label">States Covered</div></div>
+  <div class="stat-item"><div class="stat-num">7</div><div class="stat-label">Transport Options</div></div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section>
+  <div style="text-align:center;">
+    <span class="section-tag">Simple Process</span>
+    <h2 class="section-title" style="margin:0 auto;">How It Works in 3 Easy Steps</h2>
+    <p class="section-sub" style="margin:12px auto 0;">Booking your car transport has never been simpler. Get a quote, share your vehicle details, and we'll handle everything else — from pickup to delivery.</p>
+  </div>
+  <div class="how-grid">
+    <div class="how-card">
+      <div class="how-num">1</div>
+      <h4>Enter Your Zipcodes</h4>
+      <p>Input your origin and destination zipcodes to instantly calculate your shipping route and pricing. Works for all 50 states including Hawaii and Alaska.</p>
+    </div>
+    <div class="how-card">
+      <div class="how-num">2</div>
+      <h4>Enter Vehicle Details</h4>
+      <p>Tell us the year, make, model, and condition of your vehicle. Select your preferred transport type — open or enclosed — and pick a ship date that works for you.</p>
+    </div>
+    <div class="how-card">
+      <div class="how-num">3</div>
+      <h4>Verify &amp; Book</h4>
+      <p>Review your quote, confirm your details, and lock in your booking. A copy of your quote is sent to your email. Sit back — we take it from here.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section">
+  <span class="section-tag">Our Services</span>
+  <h2 class="section-title">Customized Car Shipping<br>Solutions Nationwide</h2>
+  <p class="section-sub">From coast-to-coast moves to same-state relocations, we have a transport option tailored for every situation and every vehicle type.</p>
+  <div class="services-grid">
+    <a href="https://minutebyminutelogistics.com/services/door-to-door" target="_blank" class="service-card">
+      <div class="service-icon">🚗</div>
+      <h4>Door to Door</h4>
+      <p>We pick up and deliver directly from your address — no terminal drop-offs, no detours. Maximum convenience, guaranteed.</p>
+      <span class="service-link">Learn More →</span>
+    </a>
+    <a href="https://minutebyminutelogistics.com/services/open-car-hauler" target="_blank" class="service-card">
+      <div class="service-icon">🚛</div>
+      <h4>Open Car Hauler</h4>
+      <p>Our most popular and cost-effective option. Your vehicle rides on an open multi-car carrier — safe, secure, and budget-friendly.</p>
+      <span class="service-link">Learn More →</span>
+    </a>
+    <a href="https://minutebyminutelogistics.com/services/enclosed-car-hauler" target="_blank" class="service-card">
+      <div class="service-icon">🔒</div>
+      <h4>Enclosed Car Hauler</h4>
+      <p>Maximum protection for luxury, classic, or exotic vehicles. Fully enclosed trailers shield your car from weather and road debris.</p>
+      <span class="service-link">Learn More →</span>
+    </a>
+    <a href="https://minutebyminutelogistics.com/services/expedited-car-shipping" target="_blank" class="service-card">
+      <div class="service-icon">⚡</div>
+      <h4>Expedited Car Shipping</h4>
+      <p>Need it fast? Our expedited service prioritizes your vehicle for the next available carrier — ideal for last-minute moves or urgent deliveries.</p>
+      <span class="service-link">Learn More →</span>
+    </a>
+    <a href="https://minutebyminutelogistics.com/services/cross-country-car-shipping" target="_blank" class="service-card">
+      <div class="service-icon">🗺️</div>
+      <h4>Cross Country Car Shipping</h4>
+      <p>Relocating across the country? We handle long-haul shipments with precision, tracking, and on-time delivery from any state to any state.</p>
+      <span class="service-link">Learn More →</span>
+    </a>
+    <a href="https://minutebyminutelogistics.com/services/ship-car-to-another-state" target="_blank" class="service-card">
+      <div class="service-icon">📦</div>
+      <h4>Ship Car to Another State</h4>
+      <p>Moving for a new job, military PCS, or college? We make interstate vehicle shipping straightforward and stress-free every time.</p>
+      <span class="service-link">Learn More →</span>
+    </a>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="why-section">
+  <div class="why-grid">
+    <div>
+      <span class="section-tag">Why Choose Us</span>
+      <h2 class="section-title white">America's Most Trusted<br>Auto Transport Partner</h2>
+      <p style="color:#8a9ab5;margin-top:12px;font-size:0.95rem;line-height:1.7;">We don't just move cars — we deliver peace of mind. Every shipment comes with professional handling, real-time updates, and a team that actually picks up the phone.</p>
+      <div class="why-features">
+        <div class="why-item">
+          <div class="why-item-icon">🛡️</div>
+          <h5>Fully Insured</h5>
+          <p>Every vehicle is fully covered throughout the entire shipping journey.</p>
+        </div>
+        <div class="why-item">
+          <div class="why-item-icon">📍</div>
+          <h5>Real-Time Tracking</h5>
+          <p>Know exactly where your vehicle is at every step of the process.</p>
+        </div>
+        <div class="why-item">
+          <div class="why-item-icon">💰</div>
+          <h5>No Hidden Fees</h5>
+          <p>The price you see is the price you pay. We don't do surprises.</p>
+        </div>
+        <div class="why-item">
+          <div class="why-item-icon">🤝</div>
+          <h5>Dedicated Support</h5>
+          <p>A real human answers your calls, every time. No bots, no runaround.</p>
+        </div>
+      </div>
+    </div>
+    <div class="why-image-side">
+      <div class="why-big-card">
+        <div class="rating">
+          <div>
+            <div class="stars">★★★★★</div>
+            <div class="rating-num">4.9</div>
+            <div class="rating-label">Average Rating · 200+ Reviews</div>
+          </div>
+        </div>
+        <blockquote>"MBM shipped my vehicle safely across the country in less than one week. They have excellent customer support. I will definitely use them again and am willing to recommend them to anyone!"</blockquote>
+        <div class="reviewer">— Tom Lee · Verified Customer</div>
+        <div style="border-top:1px solid rgba(255,255,255,0.08);margin-top:24px;padding-top:20px;">
+          <blockquote>"Bella was so awesome to work with! She was there with me the whole process and the price was very reasonable. Highly recommend!"</blockquote>
+          <div class="reviewer">— Marc Perez · Verified Customer</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section>
+  <div style="text-align:center;">
+    <span class="section-tag">Customer Reviews</span>
+    <h2 class="section-title" style="margin:0 auto;">What Our Customers Say</h2>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p>"Easy, affordable, great customer service. They made my terrible situation easier, knowing I wouldn't have to worry about safely receiving my car. Will use in the future."</p>
+      <div class="reviewer-name">Amy</div>
+      <div class="reviewer-tag">Car transport after family emergency</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p>"I was SUPER nervous because I've never done this, but I bought a car from NJ and had it shipped. Easy!!! Using again!! Super happy!!! I am using them again anytime!!!"</p>
+      <div class="reviewer-name">Amanda</div>
+      <div class="reviewer-tag">First-time car shipping customer</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p>"It was a quick process, transport within California, reasonable fee, fast service, no hidden fees and did not push for partial payment until car was delivered."</p>
+      <div class="reviewer-name">Gio</div>
+      <div class="reviewer-tag">In-state vehicle transport</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p>"We decided that driving I-95 twice a year was getting dangerous, so wanted to ship our car and fly. Minute by Minute was excellent — snow birds approved!"</p>
+      <div class="reviewer-name">Christine</div>
+      <div class="reviewer-tag">Seasonal snowbird transport</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p>"Great company to transport my truck. The whole process was great, cost was great, and they kept me informed every step of the way. Highly recommend!"</p>
+      <div class="reviewer-name">Richard Nelson</div>
+      <div class="reviewer-tag">Truck shipping customer</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p>"The guys who transported our cars were super and very nice. The experience with this company was excellent. I would surely use them again and tell everyone to use them too."</p>
+      <div class="reviewer-name">Donald Nall</div>
+      <div class="reviewer-tag">Multi-vehicle transport</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-banner">
+  <div>
+    <h2>Ready to Ship Your Vehicle?<br>Get a Free Instant Quote</h2>
+    <p>No obligations. No hidden fees. Just fast, reliable auto transport anywhere in the USA.</p>
+  </div>
+  <a href="https://minutebyminutelogistics.com/stepone" target="_blank" class="btn-dark">GET MY FREE QUOTE →</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h3>Minute<span>By</span>Minute <br>Logistics</h3>
+      <p>America's trusted nationwide auto transport company. We ship cars, trucks, SUVs, and specialty vehicles safely across all 50 states with full insurance and real-time tracking.</p>
+      <div class="contact-info">
+        <a href="tel:2052067247">☎ (205) 206-7247</a>
+        <a href="https://minutebyminutelogistics.com/contactus" target="_blank">✉ Contact Us Online</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="https://minutebyminutelogistics.com/services/door-to-door" target="_blank">Door to Door</a></li>
+        <li><a href="https://minutebyminutelogistics.com/services/open-car-hauler" target="_blank">Open Car Hauler</a></li>
+        <li><a href="https://minutebyminutelogistics.com/services/enclosed-car-hauler" target="_blank">Enclosed Car Hauler</a></li>
+        <li><a href="https://minutebyminutelogistics.com/services/expedited-car-shipping" target="_blank">Expedited Shipping</a></li>
+        <li><a href="https://minutebyminutelogistics.com/services/cross-country-car-shipping" target="_blank">Cross Country</a></li>
+        <li><a href="https://minutebyminutelogistics.com/services/mobile-home-transport" target="_blank">Mobile Home Transport</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="https://minutebyminutelogistics.com/how-it-work" target="_blank">How It Works</a></li>
+        <li><a href="https://minutebyminutelogistics.com/why-choose-us" target="_blank">Why Choose Us</a></li>
+        <li><a href="https://minutebyminutelogistics.com/faq" target="_blank">FAQ</a></li>
+        <li><a href="https://minutebyminutelogistics.com/careers" target="_blank">Careers</a></li>
+        <li><a href="https://blogs.minutebyminutelogistics.com" target="_blank">Blog</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Get a Quote</h4>
+      <ul>
+        <li><a href="https://minutebyminutelogistics.com/stepone" target="_blank">Instant Quote</a></li>
+        <li><a href="https://minutebyminutelogistics.com/contactus" target="_blank">Contact Us</a></li>
+        <li><a href="https://minutebyminutelogistics.com/terms-and-condition" target="_blank">Terms & Conditions</a></li>
+        <li><a href="https://minutebyminutelogistics.com/private-policy" target="_blank">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 <span>Minute by Minute Logistics LLC</span>. All rights reserved. Nationwide Auto Transport · All 50 States · USDOT Licensed & Insured.</p>
+  </div>
+</footer>
+
+<script>
+  function setType(btn, type) {
+    document.querySelectorAll('.transport-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  // Set default date to today
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('shipDate').value = today;
+  document.getElementById('shipDate').min = today;
+</script>
+</body>
+</html>
